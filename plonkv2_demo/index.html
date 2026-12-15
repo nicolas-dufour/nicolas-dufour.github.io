@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Where was this photo taken? — PLONK v2 demo</title>
+    <meta
+      name="description"
+      content="A generative geolocator: give it a photo and it samples where on Earth the photo could come from."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 4C20.4 4 11 13.2 11 24.6 11 40 32 60 32 60s21-20 21-35.4C53 13.2 43.6 4 32 4z'/%3E%3Ccircle cx='32' cy='24.5' r='8' fill='white'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)" />
+
+    <!-- social share preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PLONK v2" />
+    <meta property="og:url" content="https://nicolas-dufour.github.io/plonkv2_demo/" />
+    <meta property="og:title" content="Where was this photo taken?" />
+    <meta
+      property="og:description"
+      content="Give it a photo: a generative geolocator samples where on Earth it could come from."
+    />
+    <meta property="og:image" content="https://nicolas-dufour.github.io/plonkv2_demo/preview.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
+    <meta property="og:image:alt" content="The demo: a photo of a condor, and its sampled locations clustered around Bogotá" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Where was this photo taken?" />
+    <meta
+      name="twitter:description"
+      content="Give it a photo: a generative geolocator samples where on Earth it could come from."
+    />
+    <meta name="twitter:image" content="https://nicolas-dufour.github.io/plonkv2_demo/preview.jpg" />
+
+    <style>
+      :root {
+        --bg: #f9fafb;
+        --fg: #111827;
+        --muted: #6b7280;
+        --accent: #4f46e5;
+        --track: #e5e7eb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0f19;
+          --fg: #e5e7eb;
+          --muted: #9ca3af;
+          --accent: #818cf8;
+          --track: #1f2937;
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: var(--bg);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      #app.ready {
+        opacity: 1;
+      }
+      #status {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        text-align: center;
+      }
+      #status h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.4rem, 5vw, 1.9rem);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        background: linear-gradient(92deg, #4f46e5, #db2777);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      #status p {
+        margin: 6px auto 0;
+        max-width: 30em;
+        color: var(--muted);
+      }
+      #status a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .spinner {
+        width: 28px;
+        height: 28px;
+        margin: 18px auto 4px;
+        border-radius: 50%;
+        border: 3px solid var(--track);
+        border-top-color: var(--accent);
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner {
+          animation-duration: 3s;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status" role="status" aria-live="polite">
+      <div>
+        <h1>Where was this photo taken?</h1>
+        <div class="spinner" id="spinner"></div>
+        <p id="msg">Loading the demo…</p>
+        <p id="direct" hidden>Taking a while? <a id="direct-link" href="#" target="_top">Open the demo directly ↗</a></p>
+      </div>
+    </div>
+    <!-- The demo runs on a GPU server behind a temporary public link; backend.json holds the current one
+         (rewritten by the server when it restarts: demo/gradio_demo.py --publish). -->
+    <iframe
+      id="app"
+      title="Where was this photo taken? (demo)"
+      allow="camera; microphone; clipboard-read; clipboard-write; fullscreen"
+      hidden
+    ></iframe>
+    <script>
+      (async () => {
+        const frame = document.getElementById("app");
+        const status = document.getElementById("status");
+        const msg = document.getElementById("msg");
+        const show = (text, spinning) => {
+          msg.textContent = text;
+          document.getElementById("spinner").hidden = !spinning;
+        };
+        let backend = null;
+        try {
+          const r = await fetch("backend.json", { cache: "no-store" });
+          if (r.ok) backend = await r.json();
+        } catch (e) {}
+        if (!backend) return show("Could not reach this page's settings. Reload to try again.", false);
+        let url = null;
+        try {
+          url = backend.url ? new URL(backend.url) : null;
+        } catch (e) {}
+        if (!url || url.protocol !== "https:") {
+          return show(backend.message || "The demo is offline right now. Please come back later.", false);
+        }
+        document.getElementById("direct-link").href = url.href;
+        frame.addEventListener("load", () => {
+          frame.classList.add("ready");
+          status.hidden = true;
+        });
+        frame.src = url.href;
+        frame.hidden = false;
+        setTimeout(() => {
+          if (!frame.classList.contains("ready")) document.getElementById("direct").hidden = false;
+        }, 12000);
+      })();
+    </script>
+  </body>
+</html>
