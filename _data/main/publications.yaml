@@ -198,18 +198,18 @@
       &nbsp;&nbsp; booktitle = {International Conference on Machine Learning (ICML)}, \n
       &nbsp;&nbsp; year      = {2026} \n
     }"
-- title: "One View Is Enough! Monocular Training for In-the-Wild Novel View Generation"
+- title: "One View Is Enough: In-the-Wild Monocular Pretraining for Novel View Generation"
   authors: <a href="https://scholar.google.com/citations?user=XSTKbMYAAAAJ&hl=fr">Adrien Ramanana Rahary</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://ptrckprz.github.io/">Patrick Perez</a>, <a href="https://davidpicard.github.io/">David Picard</a>
   date: 2026-12-06
   year: 2026
   journal: NeurIPS 2026
   thumbnail_canvas: ovie-thumbnail
   pdf:  https://arxiv.org/abs/2603.23488
-  github: https://github.com/AdrienRR/ovie
+  github: https://github.com/kyutai-labs/ovie
   website: https://kyutai.org/blog/2026-04-14-ovie
-  abstract: "Monocular novel-view synthesis has long required multi-view image pairs for supervision, limiting training data scale and diversity. We argue it is not necessary: one view is enough. We present OVIE, trained entirely on unpaired internet images. We leverage a monocular depth estimator as a geometric scaffold at training time: we lift a source image into 3D, apply a sampled camera transformation, and project to obtain a pseudo-target view. To handle disocclusions, we introduce a masked training formulation that restricts geometric, perceptual, and textural losses to valid regions, enabling training on 30 million uncurated images. At inference, OVIE is geometry-free, requiring no depth estimator or 3D representation. Trained exclusively on in-the-wild images, OVIE outperforms prior methods in a zero-shot setting, while being 600x faster than the second-best baseline."
+  abstract: "Monocular novel-view synthesis has long required multi-view image pairs for supervision, limiting training to a narrow set of purpose-built datasets. We propose in-the-wild monocular pretraining: a frozen depth estimator lifts each source image into 3D and reprojects under sampled poses to yield pseudo-target views; masked losses restrict supervision to valid regions and an adversarial objective covers disoccluded areas. Scaled to 30 million uncurated images, this produces OVIE, requiring only a source image and target pose at inference. Prior work trains without multi-view data but needs a depth estimator at inference, or drops this dependency but requires multi-view training pairs; OVIE is the first to require neither. Without multi-view supervision, OVIE rivals in-domain baselines on RealEstate10K and surpasses all on DL3DV, producing the most multi-view-consistent trajectories of any geometry-free method; brief multi-view fine-tuning outperforms all geometry-free methods on their training domain. At 116 FPS, it is over 600x faster than the fastest baseline."
   bibtex: "@inproceedings{rahary2026ovie, \n
-      &nbsp;&nbsp; title     = {One View Is Enough! Monocular Training for In-the-Wild Novel View Generation}, \n
+      &nbsp;&nbsp; title     = {One View Is Enough: In-the-Wild Monocular Pretraining for Novel View Generation}, \n
       &nbsp;&nbsp; author    = {Ramanana Rahary, Adrien and Dufour, Nicolas and P{\\'e}rez, Patrick and Picard, David}, \n
       &nbsp;&nbsp; booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, \n
       &nbsp;&nbsp; year      = {2026} \n
