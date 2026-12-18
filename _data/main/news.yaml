@@ -84,3 +84,9 @@
 
 - date: 2026-12-17
   content: Our works [The FID Lottery](https://kyutai.org/fid-lottery) and [CADRE](https://kyutai.org/blog/2026-10-22-cadre/) got accepted at [ICLR 2027](https://iclr.cc/Conferences/2027)!
+
+- date: 2026-12-17
+  content: We released [The Jacobian Energy Deficit](https://jedeficit.konpat.me/), on why generators struggle to stretch noise into images.
+
+- date: 2026-12-17
+  content: We released [LatentSurflo](https://anttwo.github.io/latentsurflo/), generating complete 3D scenes from one or a few images.

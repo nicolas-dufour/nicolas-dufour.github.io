@@ -72,3 +72,11 @@
 - repo_name: aura
   repo_owner: kyutai-labs
   type: own
+
+- repo_name: je-deficit
+  repo_owner: konpatp
+  type: own
+
+- repo_name: LatentSurflo
+  repo_owner: Anttwo
+  type: own

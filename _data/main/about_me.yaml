@@ -36,6 +36,7 @@ themes:
     text: I like taking generative models past still images, to 3D scenes, camera motion and video you can interact with. Each new setting tests what these models really understand about the world.
     papers:
       - { name: Surflo, key: surflo }
+      - { name: LatentSurflo, key: latentsurflo }
       - { name: OVIE, key: ovie }
       - { name: CADRE, key: cadre }
       - { name: AURA, key: aura }
@@ -47,6 +48,7 @@ themes:
     papers:
       - { name: FID Lottery, key: fid-lottery }
       - { name: Neural Thickets, key: logit-psv }
+      - { name: JE Deficit, key: je-deficit }
       - { name: Generative Drifting, key: drifting }
 
 pp_path: /assets/icons/profile_picture.jpg

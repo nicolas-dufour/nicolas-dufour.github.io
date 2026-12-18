@@ -361,3 +361,35 @@
       &nbsp;&nbsp; booktitle = {British Machine Vision Conference (BMVC)}, \n
       &nbsp;&nbsp; year      = {2026} \n
     }"
+- title: "The Jacobian Energy Deficit in Generative Modeling"
+  authors: <a href="https://konpat.me/">Konpat Preechakul</a>*, <a href="https://jdiazchao.com/">Jorge Diaz Chao</a>*, <a href="https://sunovivid.github.io/">Donghoon Ahn</a>, <a href="https://raywang4.github.io/">Runqian Wang</a>, <a href="https://akoepke.github.io/">A. Sophia Koepke</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://people.eecs.berkeley.edu/~efros/">Alexei A. Efros</a>
+  date: 2026-12-17
+  year: 2026
+  journal: Arxiv Preprint
+  thumbnail_canvas: je-deficit-thumbnail
+  pdf: https://arxiv.org/abs/2612.27729
+  github: https://github.com/konpatp/je-deficit
+  website: https://jedeficit.konpat.me/
+  abstract: "Why are noise-to-image generative models hard to train? Why do the best ones need many sampling steps? Why does guidance help so much? We argue that these questions are connected through a single quantity, the Jacobian Energy (JE), which measures how much the noise-to-image map stretches. For a given noise, JE indicates how typical (close to the training set) the resulting image will be. Measured across many noises, a model's JE tracks how good the model is. JE rises when a model is trained for longer, made larger, sampled with more steps or guided. A model's JE also indicates how difficult one generative task is relative to another. The reason behind these connections is that generative modeling demands high JE. Turning a smooth, typically unimodal noise distribution into a multimodal data distribution demands a map that stretches sharply, such that nearby noises may need to map to very different images. The neural network that implements this map must meet that demand, but due to their smoothness bias, neural networks tend to prefer solutions with low JE. In other words, neural networks have a JE deficit, the difference between the JE the task demands and the JE the network supplies. This JE deficit applies to all push-forward generative models, and we observe it across one-step and multi-step diffusion, GANs, and Drifting models. We demonstrate that one can reduce the JE deficit and improve generation by 1) choosing low-JE noises, which repairs broken images; 2) using models that supply more JE, which generate better images; and 3) using data that demands less JE, which is easier to generate. Finally, by estimating how much stretch a latent space demands, we can predict which latent spaces will give better FID before any generator is trained."
+  bibtex: "@article{preechakul2026jacobian, \n
+      &nbsp;&nbsp; title   = {The Jacobian Energy Deficit in Generative Modeling}, \n
+      &nbsp;&nbsp; author  = {Preechakul, Konpat and Diaz Chao, Jorge and Ahn, Donghoon and Wang, Runqian and Koepke, A. Sophia and Dufour, Nicolas and Efros, Alexei A.}, \n
+      &nbsp;&nbsp; journal = {arXiv preprint arXiv:2612.27729}, \n
+      &nbsp;&nbsp; year    = {2026} \n
+    }"
+- title: "LatentSurflo: Generative Model of Consistent 3D Surface Flows"
+  authors: <a href="https://anttwo.github.io/">Antoine Guédon</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://thibautloiseau.github.io/">Thibaut Loiseau</a>, <a href="https://people.eecs.berkeley.edu/~kanazawa/">Angjoo Kanazawa</a>
+  date: 2026-12-17
+  year: 2026
+  journal: Arxiv Preprint
+  thumbnail_canvas: latentsurflo-thumbnail
+  pdf: https://arxiv.org/abs/2612.29386
+  github: https://github.com/Anttwo/LatentSurflo
+  website: https://anttwo.github.io/latentsurflo/
+  abstract: "We introduce LatentSurflo, a feed-forward model that reconstructs complete and sharp 3D scenes, unseen parts included, from one or more unposed images. LatentSurflo models a distribution over surface distributions via two coupled flow-matching models. First, conditioned on the input images, a latent flow generates a scene latent describing one coherent, plausible 3D scene, resolving geometric uncertainty once at the scene level. Second, conditioned on this latent, a point flow samples any number of 3D points on the encoded surface, avoiding the blur of deterministic decoders and the closing artifacts of implicit level sets. Finally, an image-conditioned generative mesher turns the sampled points into a detailed mesh. Across eight indoor and outdoor benchmarks from 1 to 16 views, LatentSurflo surpasses all global and scene-completion methods in accuracy and surface sharpness while substantially outperforming per-view pointmap models in completeness."
+  bibtex: "@article{guedon2026latentsurflo, \n
+      &nbsp;&nbsp; title   = {LatentSurflo: Generative Model of Consistent 3D Surface Flows}, \n
+      &nbsp;&nbsp; author  = {Gu{\\'e}don, Antoine and Dufour, Nicolas and Loiseau, Thibaut and Kanazawa, Angjoo}, \n
+      &nbsp;&nbsp; journal = {arXiv preprint arXiv:2612.29386}, \n
+      &nbsp;&nbsp; year    = {2026} \n
+    }"
