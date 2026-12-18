@@ -849,6 +849,69 @@ main {
     color: var(--color-accent);
 }
 
+/* Order switch above the groups: acceptance (default) or arXiv date.
+   Quiet on purpose: muted text on the right, the current order underlined. */
+.publications-order {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 5px;
+    margin: -22px 0 -10px;
+    font-size: 12.5px;
+    color: var(--color-muted);
+}
+
+.publications-order-switch {
+    display: inline-flex;
+    align-items: baseline;
+}
+
+.publications-order-switch button {
+    border: 0;
+    padding: 2px 0;
+    background: none;
+    color: var(--color-muted);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.publications-order-switch button + button::before {
+    content: '\00b7';
+    display: inline-block;
+    margin: 0 6px;
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.publications-order-switch button:hover {
+    color: var(--color-text);
+}
+
+.publications-order-switch button[aria-pressed="true"] {
+    color: var(--color-text);
+    text-decoration-color: var(--color-border);
+    cursor: default;
+}
+
+.publications-groups {
+    position: relative;          /* ghosts of the labels and rules left by a re-order */
+    isolation: isolate;          /* ...which sit behind the cards (z-index -1) */
+    overflow-anchor: none;       /* keep the page still while the cards move */
+}
+
+.publications-ghost {
+    z-index: -1;
+    pointer-events: none;
+}
+
+.publications-ghost-rule {
+    border-top: 1px solid var(--color-border);
+}
+
 .publications-yealy-wrapper {
     margin-top: 12px;
     border-top: 1px solid var(--color-border);

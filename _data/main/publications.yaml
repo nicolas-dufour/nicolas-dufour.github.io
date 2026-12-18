@@ -1,6 +1,7 @@
 - title: SCAM! Transferring humans between images with Semantic Cross Attention Modulation
   authors: <u><a href="#">Nicolas Dufour</a></u>, <a href="https://davidpicard.github.io/">David Picard</a>, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton</a>
   date: 2022-10-23
+  arxiv_date: 2022-10-10
   year: 2022
   journal: ECCV 2022
   pdf: https://arxiv.org/abs/2210.04883
@@ -20,6 +21,7 @@
 - title: "Machine Learning for Brain Disorders: Transformers and Visual Transformers"
   authors: <a href="https://robincourant.github.io/info">Robin Courant</a>, Maika Edberg, <u><a href="#">Nicolas Dufour</a></u>, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton</a>
   date: 2023-07-23
+  arxiv_date: 2023-03-21
   year: 2023
   journal: Springer, Machine Learning for Brain Disorders
   pdf: https://arxiv.org/abs/2303.12068
@@ -40,6 +42,7 @@
 - title: Analysis of Classifier-Free Guidance Weight Schedulers
   authors: <a href="https://triocrossing.github.io/">Xi Wang</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://nefeliandreou.github.io/">Nefeli Andreou</a>, <a href="https://www.lix.polytechnique.fr/vista/vista-member/marie-paule_cani/">Marie-Paule Cani</a>, <a href="https://vabrevaya.github.io/">Victoria Fernandez Abrevaya</a>, <a href="https://davidpicard.github.io/">David Picard*</a>, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton*</a>
   date: 2024-11-24
+  arxiv_date: 2024-04-19
   year: 2024
   journal: TMLR
   pdf: https://arxiv.org/abs/2404.13040
@@ -55,6 +58,7 @@
 - title: "OpenStreetView-5M: The Many Roads to Global Visual Geolocation"
   authors: <a href="https://gastruc.github.io/">Guillaume Astruc</a>*, <u><a href="#">Nicolas Dufour</a></u>*, <a href="https://imagine.enpc.fr/~siglidii/">Ioannis Siglidis</a>*, Constantin Aronssohn, Nacim Bouia, <a href="https://stephanie-fu.github.io/">Stephanie Fu</a>, <a href="https://romainloiseau.fr/">Romain Loiseau</a>, <a href="https://nv-nguyen.github.io/">Van Nguyen Nguyen</a>, <a href="https://imagine.enpc.fr/~raudec/">Charles Raude</a>, <a href="https://imagine.enpc.fr/~vincente/">Elliot Vincent</a>, Lintao XU, Hongyu Zhou, <a href="https://loiclandrieu.com/">Loic Landrieu</a>
   date: 2024-06-17
+  arxiv_date: 2024-04-29
   year: 2024
   journal: CVPR 2024
   pdf: https://arxiv.org/abs/2404.18873
@@ -72,6 +76,7 @@
 - title: "Don't drop your samples! Coherence-aware training benefits Conditional diffusion"
   authors: <u><a href="#">Nicolas Dufour</a></u>, <a href="https://scholar.google.com/citations?user=n_C2h-QAAAAJ&hl=fr">Victor Besnier</a>, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton</a>, <a href="https://davidpicard.github.io/">David Picard</a>
   date: 2024-06-17
+  arxiv_date: 2024-05-30
   year: 2024
   journal: CVPR 2024
   award: (Highlight)
@@ -90,6 +95,7 @@
 - title: "E.T. the Exceptional Trajectories: Text-to-Camera-Trajectory Generation with Character Awareness."
   authors: <a href="https://robincourant.github.io/info">Robin Courant</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://triocrossing.github.io/">Xi Wang</a>,  <a href="https://people.irisa.fr/Marc.Christie/">Marc Christie</a>, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton</a>
   date: 2024-09-29
+  arxiv_date: 2024-07-01
   year: 2024
   journal: ECCV 2024
   thumbnail_canvas: et-thumbnail
@@ -110,6 +116,7 @@
 - title: "Around the World in 80 Timesteps: A Generative Approach to Global Visual Geolocation"
   authors: <u><a href="#">Nicolas Dufour</a></u>, <a href="https://davidpicard.github.io/">David Picard</a>, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton</a>, <a href="https://loiclandrieu.com/">Loic Landrieu</a>
   date: 2025-06-11
+  arxiv_date: 2024-12-09
   year: 2025
   journal: CVPR 2025
   workshops:
@@ -135,6 +142,7 @@
 - title: "How far can we go with ImageNet for Text-to-Image generation?"
   authors: <a href="https://lucasdegeorge.github.io/">Lucas Degeorge</a>*, <a href="https://arijit-hub.github.io/">Arijit Ghosh </a>*, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://davidpicard.github.io/">David Picard</a><sup>†</sup>, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton</a><sup>†</sup>
   date: 2026-11-25
+  arxiv_date: 2025-02-28
   year: 2026
   journal: TMLR
   thumbnail_canvas: t2i-imagenet-thumbnail
@@ -152,6 +160,7 @@
 - title: "PoM: A Linear-Time Replacement for Attention with the Polynomial Mixer"
   authors: <a href="https://davidpicard.github.io/">David Picard</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://lucasdegeorge.github.io/">Lucas Degeorge</a>, <a href="https://arijit-hub.github.io/">Arijit Ghosh</a>, <a href="https://davidea97.github.io/">Davide Allegro</a>, Tom Ravaud, <a href="https://yohannperron.github.io/WebPage/">Yohann Perron</a>, <a href="https://csautier.github.io/">Corentin Sautier</a>, <a href="https://imagine.enpc.fr/~sonat.baltaci/">Zeynep Sonat Baltaci</a>, <a href="https://imagine-lab.enpc.fr/staff-members/fei-meng/">Fei Meng</a>, <a href="https://imagine-lab.enpc.fr/staff-members/syrine-kalleli/">Syrine Kalleli</a>, <a href="https://imagine.enpc.fr/~marta.lopez-rauhut/">Marta López-Rauhut</a>, <a href="https://thibautloiseau.github.io/">Thibaut Loiseau</a>, <a href="https://imagine-lab.enpc.fr/staff-members/segolene-albouy/">Ségolène Albouy</a>, <a href="https://raphael-baena.github.io/">Raphael Baena</a>, <a href="https://imagine.enpc.fr/~vincente/">Elliot Vincent</a>, <a href="https://loiclandrieu.com/">Loic Landrieu</a>
   date: 2026-06-03
+  arxiv_date: 2026-04-07
   year: 2026
   journal: CVPR Findings 2026
   thumbnail_canvas: pom-thumbnail
@@ -168,6 +177,7 @@
 - title: "DIPSY: Training-Free Synthetic Data Generation with Dual IP-Adapter Guidance"
   authors: Luc Boudier, Loris Manganelli, <a href="https://eleftsonis.github.io/">Eleftherios Tsonis</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton</a>
   date: 2025-11-24
+  arxiv_date: 2025-09-26
   year: 2025
   journal: BMVC 2025
   thumbnail_canvas: dipsy-thumbnail
@@ -185,6 +195,7 @@
 - title: "MIRO: MultI-Reward cOnditioned pretraining improves T2I quality and efficiency"
   authors: <u><a href="#">Nicolas Dufour</a></u>, <a href="https://lucasdegeorge.github.io/">Lucas Degeorge</a>*, <a href="https://arijit-hub.github.io/">Arijit Ghosh </a>*, <a href="http://vicky.kalogeiton.info/">Vicky Kalogeiton</a><sup>†</sup>, <a href="https://davidpicard.github.io/">David Picard</a><sup>†</sup>
   date: 2026-07-06
+  arxiv_date: 2025-10-29
   year: 2026
   journal: ICML 2026
   thumbnail_canvas: miro-thumbnail
@@ -201,6 +212,7 @@
 - title: "One View Is Enough: In-the-Wild Monocular Pretraining for Novel View Generation"
   authors: <a href="https://scholar.google.com/citations?user=XSTKbMYAAAAJ&hl=fr">Adrien Ramanana Rahary</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://ptrckprz.github.io/">Patrick Perez</a>, <a href="https://davidpicard.github.io/">David Picard</a>
   date: 2026-12-06
+  arxiv_date: 2026-03-24
   year: 2026
   journal: NeurIPS 2026
   thumbnail_canvas: ovie-thumbnail
@@ -218,6 +230,7 @@
 - title: "Generative Drifting is Secretly Score Matching: a Spectral and Variational Perspective"
   authors: <a href="https://www.lix.polytechnique.fr/~turan/index.html">Erkan Turan</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://www.lix.polytechnique.fr/~maks/">Maks Ovsjanikov</a>
   date: 2026-05-29
+  arxiv_date: 2026-03-10
   year: 2026
   journal: Arxiv Preprint
   thumbnail_canvas: drifting-thumbnail
@@ -232,6 +245,7 @@
 - title: "Surflo: Consistent 3D Surface Flow Model with Global State"
   authors: <a href="https://anttwo.github.io/">Antoine Guédon</a>*, <a href="https://scholar.google.com/citations?user=ma_HN-YAAAAJ&hl=ja">Shu Nakamura</a>*, <u><a href="#">Nicolas Dufour</a></u>*, <a href="https://jiahuilei.com/">Jiahui Lei</a>, <a href="https://scholar.google.com/citations?user=SXXEZhYAAAAJ">Ko Nishino</a>, <a href="https://people.eecs.berkeley.edu/~kanazawa/">Angjoo Kanazawa</a>
   date: 2026-12-06
+  arxiv_date: 2026-06-11
   year: 2026
   journal: NeurIPS 2026
   award: (Oral)
@@ -267,6 +281,7 @@
 - title: "The FID Lottery: Quantifying Hidden Randomness in Generative-Model Evaluation"
   authors: <u><a href="#">Nicolas Dufour</a></u>, <a href="https://people.eecs.berkeley.edu/~efros/">Alexei A. Efros</a>, <a href="https://ptrckprz.github.io/">Patrick Pérez</a>
   date: 2027-04-26
+  arxiv_date: 2026-06-18
   year: 2027
   journal: ICLR 2027
   workshops:
@@ -288,6 +303,7 @@
 - title: "Diffusable Latents from Structure-Agnostic Distillation"
   authors: <a href="https://scholar.google.com/citations?user=XSTKbMYAAAAJ&hl=fr">Adrien Ramanana Rahary</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://ptrckprz.github.io/">Patrick Pérez</a>, <a href="https://davidpicard.github.io/">David Picard</a>
   date: 2026-12-12
+  arxiv_date: 2026-09-30
   year: 2026
   journal: NeurIPS 2026 Workshop on Principles of Generative Modeling
   award: (Spotlight)
@@ -305,6 +321,7 @@
 - title: "Rethinking Video Autoencoders for Interactive World Models"
   authors: <a href="https://scholar.google.com/citations?user=XSTKbMYAAAAJ&hl=fr">Adrien Ramanana Rahary</a>, <a href="https://yutongbai.com/">Yutong Bai</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://ptrckprz.github.io/">Patrick Pérez</a>, <a href="https://davidpicard.github.io/">David Picard</a>
   date: 2027-04-26
+  arxiv_date: 2026-10-21
   year: 2027
   journal: ICLR 2027
   thumbnail_canvas: cadre-thumbnail
@@ -321,6 +338,7 @@
 - title: "Rethinking Neural Thickets Without Weight Perturbations"
   authors: <u><a href="#">Nicolas Dufour</a></u>, <a href="https://scholar.google.com/citations?user=tJD-JnkAAAAJ">Elouan Gardès</a>, <a href="https://avdravid.github.io/">Amil Dravid</a>, <a href="https://ptrckprz.github.io/">Patrick Pérez</a>, <a href="https://loiclandrieu.com/">Loic Landrieu</a>
   date: 2026-10-29
+  arxiv_date: 2026-10-29
   year: 2026
   journal: Arxiv Preprint
   thumbnail_canvas: logit-psv-thumbnail
@@ -337,6 +355,7 @@
 - title: "AURA: AUdio-dRiven streaming Avatar"
   authors: <a href="https://nathanielcohen3.github.io/">Nathaniel Cohen</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://ameroyer.github.io/">Amélie Royer</a>, <a href="https://alasdairnewson.github.io/">Alasdair Newson</a>, <a href="https://ptrckprz.github.io/">Patrick Pérez</a>
   date: 2026-11-20
+  arxiv_date: 2026-11-19
   year: 2026
   journal: BMVC 2026
   workshops:
@@ -364,6 +383,7 @@
 - title: "The Jacobian Energy Deficit in Generative Modeling"
   authors: <a href="https://konpat.me/">Konpat Preechakul</a>*, <a href="https://jdiazchao.com/">Jorge Diaz Chao</a>*, <a href="https://sunovivid.github.io/">Donghoon Ahn</a>, <a href="https://raywang4.github.io/">Runqian Wang</a>, <a href="https://akoepke.github.io/">A. Sophia Koepke</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://people.eecs.berkeley.edu/~efros/">Alexei A. Efros</a>
   date: 2026-12-17
+  arxiv_date: 2026-12-17
   year: 2026
   journal: Arxiv Preprint
   thumbnail_canvas: je-deficit-thumbnail
@@ -380,6 +400,7 @@
 - title: "LatentSurflo: Generative Model of Consistent 3D Surface Flows"
   authors: <a href="https://anttwo.github.io/">Antoine Guédon</a>, <u><a href="#">Nicolas Dufour</a></u>, <a href="https://thibautloiseau.github.io/">Thibaut Loiseau</a>, <a href="https://people.eecs.berkeley.edu/~kanazawa/">Angjoo Kanazawa</a>
   date: 2026-12-17
+  arxiv_date: 2026-12-17
   year: 2026
   journal: Arxiv Preprint
   thumbnail_canvas: latentsurflo-thumbnail

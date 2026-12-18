@@ -13,7 +13,8 @@
  *                    paper-bibtex-copy, repo-click, contact-click, cv-click,
  *                    file-download, outbound-click, nav-click, anchor-click,
  *                    research-theme-paper, theme-toggle, nav-menu-open,
- *                    news-toggle, hero-gust, button-click, field-change.
+ *                    news-toggle, publications-order, hero-gust,
+ *                    button-click, field-change.
  *   Reading          section-<id> (a section stayed on screen for 0.75 s),
  *                    paper-view (a publication card stayed on screen for
  *                    1.5 s), scroll-depth, text-copy, print, and engagement
@@ -264,6 +265,10 @@
         }
         if (button.id === 'news-toggle') {
             track('news-toggle', { action: button.getAttribute('aria-expanded') === 'true' ? 'collapse' : 'expand' });
+            return;
+        }
+        if (button.closest('.publications-order')) {
+            if (button.getAttribute('aria-pressed') !== 'true') track('publications-order', { to: button.dataset.order });
             return;
         }
         if (button.classList.contains('bibtex-copy-btn')) {

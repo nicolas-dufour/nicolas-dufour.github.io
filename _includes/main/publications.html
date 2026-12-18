@@ -22,6 +22,20 @@ of this section and falls back into the year group for the year it was arXived.
     {% endif %}
 {% endfor %}
 
+{%- comment -%}
+Order switch. The page is built in acceptance order (recent preprints, then the
+year of the venue); the script below regroups the same cards by arXiv date
+(`arxiv_date`, the v1 submission; papers without one use `date`) and back.
+{%- endcomment -%}
+<div class="publications-order" role="group" aria-label="Order publications by">
+    <span class="publications-order-label">Order by</span>
+    <div class="publications-order-switch">
+        <button type="button" data-order="acceptance" aria-pressed="true">acceptance</button>
+        <button type="button" data-order="arxiv" aria-pressed="false">arXiv</button>
+    </div>
+</div>
+
+<div class="publications-groups">
 {% if has_recent_preprint %}
 <h3 class="publications-year publications-preprints">Recent Preprints</h3>
 <div class="publications-yealy-wrapper">
@@ -30,7 +44,7 @@ of this section and falls back into the year group for the year it was arXived.
         {% assign pub_ts = publication.date | date: '%s' | plus: 0 %}
         {% if journal_lc contains 'arxiv' or journal_lc contains 'preprint' %}
             {% if pub_ts >= cutoff_ts %}
-                {% include main/publication_card.html publication=publication %}
+                {% include main/publication_card.html publication=publication recent=true %}
             {% endif %}
         {% endif %}
     {% endfor %}
@@ -61,8 +75,129 @@ of this section and falls back into the year group for the year it was arXived.
     {% endunless %}
 {% endfor %}
 {% if wrapper_open %}</div>{% endif %}
+</div>
 
 <script>
+    // Order switch: regroup the cards (moved, not copied, so the thumbnails and
+    // the toggles below keep running) by acceptance or by arXiv date.
+    (() => {
+        const root = document.getElementById('publications');
+        const groups = root.querySelector('.publications-groups');
+        const buttons = [...root.querySelectorAll('.publications-order button')];
+        if (!groups || !buttons.length) return;
+        // The page's own order is the acceptance order; it breaks ties in both.
+        const cards = [...groups.querySelectorAll('.publication')];
+        const rank = new Map(cards.map((card, i) => [card, i]));
+
+        function group(label, list, preprints) {
+            const h = document.createElement('h3');
+            h.className = 'publications-year' + (preprints ? ' publications-preprints' : '');
+            h.textContent = label;
+            const wrap = document.createElement('div');
+            wrap.className = 'publications-yealy-wrapper';
+            list.forEach((card) => wrap.appendChild(card));
+            return [h, wrap];
+        }
+        function byYear(list, yearOf) {
+            const out = [];
+            list.forEach((card) => {
+                const y = yearOf(card);
+                if (!out.length || out[out.length - 1].year !== y) out.push({ year: y, cards: [] });
+                out[out.length - 1].cards.push(card);
+            });
+            return out.flatMap((g) => group(g.year, g.cards, false));
+        }
+        // Smooth switch (FLIP): measure where everything is, regroup, then play
+        // each card from its old place to its new one. Year labels and the
+        // rules under them never slide (they would cross the cards): one that
+        // stays put stays, the others fade out as ghosts behind the cards
+        // while the new ones fade in.
+        const MOVE = { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
+        const FADE = { duration: 350, easing: 'ease-out', fill: 'backwards' };
+        let ghosts = [];
+        function snapshot() {
+            const box = groups.getBoundingClientRect();
+            const heads = new Map(), rules = [];
+            [...groups.children].forEach((el) => {
+                if (el.classList.contains('publications-ghost')) return;
+                const r = el.getBoundingClientRect();
+                if (el.tagName === 'H3') heads.set(el.textContent, { el, r });
+                else rules.push({ top: r.top - box.top, left: r.left - box.left, width: r.width });
+            });
+            return { box, heads, rules, cards: new Map(cards.map((c) => [c, c.getBoundingClientRect()])) };
+        }
+        function ghost(el, top, left, width) {
+            Object.assign(el.style, { position: 'absolute', top: top + 'px', left: left + 'px', width: width + 'px', margin: 0 });
+            el.classList.add('publications-ghost');
+            groups.appendChild(el);
+            el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' })
+                .finished.then(() => el.remove(), () => {});
+            ghosts.push(el);
+        }
+        function render(order) {
+            const animate = typeof Element.prototype.animate === 'function';
+            const before = animate ? snapshot() : null;
+            if (animate) {
+                ghosts.forEach((g) => g.remove());
+                ghosts = [];
+                cards.forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+            }
+            let nodes;
+            if (order === 'arxiv') {
+                const list = cards.slice().sort((a, b) =>
+                    b.dataset.arxiv.localeCompare(a.dataset.arxiv) || rank.get(a) - rank.get(b));
+                nodes = byYear(list, (card) => card.dataset.arxiv.slice(0, 4));
+            } else {
+                const recent = cards.filter((card) => card.hasAttribute('data-recent'));
+                const rest = cards.filter((card) => !card.hasAttribute('data-recent'));
+                nodes = (recent.length ? group('Recent Preprints', recent, true) : [])
+                    .concat(byYear(rest, (card) => card.dataset.year));
+            }
+            groups.replaceChildren(...nodes);
+            buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.order === order)));
+            if (!animate) return;
+
+            const box = groups.getBoundingClientRect();
+            cards.forEach((c) => {
+                const a = before.cards.get(c), b = c.getBoundingClientRect();
+                const dx = a.left - b.left, dy = a.top - b.top;
+                if (Math.abs(dx) + Math.abs(dy) < 1) return;
+                c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], MOVE);
+            });
+            const kept = new Set();
+            groups.querySelectorAll(':scope > h3').forEach((h) => {
+                const old = before.heads.get(h.textContent);
+                if (old && Math.abs(old.r.top - h.getBoundingClientRect().top) < 2) {
+                    kept.add(h.textContent);
+                } else {
+                    h.animate([{ opacity: 0 }, { opacity: 1 }], Object.assign({}, FADE, { delay: 250 }));
+                }
+            });
+            before.heads.forEach((o, text) => {
+                if (!kept.has(text)) ghost(o.el, o.r.top - box.top, o.r.left - box.left, o.r.width);
+            });
+            const after = [...groups.querySelectorAll(':scope > .publications-yealy-wrapper')].map((w) => {
+                const r = w.getBoundingClientRect();
+                return { w, top: r.top - box.top };
+            });
+            const same = (t) => (r) => Math.abs(r.top - t) < 2;
+            before.rules.forEach((r) => {
+                if (after.some(same(r.top))) return;
+                const line = document.createElement('div');
+                line.className = 'publications-ghost-rule';
+                ghost(line, r.top, r.left, r.width);
+            });
+            after.forEach(({ w, top }) => {
+                if (before.rules.some(same(top))) return;
+                w.animate([{ borderTopColor: 'transparent' }, { borderTopColor: getComputedStyle(w).borderTopColor }],
+                    Object.assign({}, FADE, { delay: 250 }));
+            });
+        }
+        buttons.forEach((b) => b.addEventListener('click', () => {
+            if (b.getAttribute('aria-pressed') !== 'true') render(b.dataset.order);
+        }));
+    })();
+
     // Abstract / Bibtex toggles are scoped to each publication card so they
     // work no matter which section (preprints or a year group) the card lives in.
     document.querySelectorAll('#publications .publication').forEach((card) => {
